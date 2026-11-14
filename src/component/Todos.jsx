@@ -1,22 +1,33 @@
 import { useState } from "react";
+import { useEffect } from "react";
 import TodoList from "./TodoList";
 import { v4 as uuidv4 } from "uuid";
 
+
+const STORAGE_KEY = "todos";
+
+const defaultTodos = [
+  { id: uuidv4(), title: "go to school and read book", status: true },
+  { id: uuidv4(), title: "go to gym", status: true },
+];
+
+function loadTodos() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : defaultTodos;
+  } catch {
+    return defaultTodos; // اگر JSON خراب بود برنامه نترکه
+  }
+}
+
 export default function Todos() {
-  const [todos, setTodos] = useState([
-    {
-      id: uuidv4(),
-      title: "go to school and read book",
-      status: true,
-    },
-    {
-      id: uuidv4(),
-      title: "go to gym",
-      status: true,
-    },
-  ]);
+  const [todos, setTodos] = useState(defaultTodos);
 
   const [newTodoTitle, setNewTodoTitle] = useState("");
+
+  useEffect(() => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+}, [todos]);
 
   const onInputNewTodo = (event) => {
     setNewTodoTitle(event.target.value);
@@ -53,7 +64,7 @@ export default function Todos() {
       return todoItem;
     });
     setTodos(newTodos);
-  };
+};
 
 
    const editTodoTitleHandller = (todo , newTitleValue) => {
@@ -65,7 +76,7 @@ export default function Todos() {
       return todoItem;
     });
     setTodos(newTodos);
-  };
+};
 
   return (
     <div className="flex items-center justify-center h-screen">
