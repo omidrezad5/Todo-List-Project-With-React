@@ -21,7 +21,7 @@ function loadTodos() {
 }
 
 export default function Todos() {
-  const [todos, setTodos] = useState(defaultTodos);
+  const [todos, setTodos] = useState(loadTodos);
 
   const [newTodoTitle, setNewTodoTitle] = useState("");
 
