@@ -1,9 +1,18 @@
-export default function DeleteIcon({ className, onClick: onClickHandler }) {
+import type { MouseEventHandler } from "react";
+
+interface DeleteIconProps {
+  className?: string;
+  onClick?: MouseEventHandler<SVGSVGElement>;
+}
+export default function DeleteIcon({
+  className,
+  onClick: onClickHandler,
+}: DeleteIconProps) {
   return (
     <svg
       onClick={onClickHandler}
       xmlns="http://www.w3.org/2000/svg"
-      className={"w-5 h-5 text-red-700 ${className ?? ''}"}
+      className={`w-5 h-5 text-red-700 ${className ?? ""}`}
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"

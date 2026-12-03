@@ -1,9 +1,10 @@
 import { useState } from "react";
+import type { Course } from "../../types/course";
 import CourseBox from "./CourseBox";
 import CourseList from "./CourseList";
 
 export default function Main() {
-  const [courses, setCourses] = useState([
+  const [courses, setCourses] = useState<Course[]>([
     {
       title: "php course",
       description: "this is php course description",
@@ -15,15 +16,13 @@ export default function Main() {
   ]);
 
   const [loading, setLoading] = useState(false);
-
   const [auth, setAuth] = useState(false);
 
-  const btnlogin = () => {
+  const btnlogin = (): void => {
     setAuth(true);
-    return loadMoreCourseHandler;
   };
-//todo بعدل میام
-  const loadMoreCourseHandler = () => {
+
+  const loadMoreCourseHandler = (): void => {
     setLoading(true);
 
     setTimeout(() => {
@@ -34,16 +33,18 @@ export default function Main() {
           description: "this is laravel course description",
         },
       ]);
+
       setLoading(false);
     }, 3000);
   };
-
 
   if (!auth) {
     return (
       <div className="p-4">
         <span className="text-3xl font-normal">You Not Login</span>
-        <br></br>
+
+        <br />
+
         <button
           className="middle none center rounded-lg dark:bg-red-500 bg-amber-700 py-3 px-6 font-sans text-xs font-bold uppercase text-white shadow-md shadow-amber-500/20 transition-all hover:shadow-lg hover:shadow-amber-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
           onClick={btnlogin}
@@ -56,21 +57,21 @@ export default function Main() {
 
   return (
     <div className="flex flex-col">
-      <h1>Main Body Section {name}</h1>
+      <h1>Main Body Section</h1>
+
       <CourseList>
-        {courses.map((course, index) => (
-          <CourseBox key={index} course={course} />
+        {courses.map((course) => (
+          <CourseBox key={course.title} course={course} />
         ))}
 
         {loading ? (
-          <span> loading... </span>
+          <span>loading...</span>
         ) : (
           <button
             className="middle none center rounded-lg bg-pink-500 py-3 px-6 font-sans text-xs font-bold uppercase text-white shadow-md shadow-pink-500/20 transition-all hover:shadow-lg hover:shadow-pink-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
             onClick={loadMoreCourseHandler}
           >
-            {" "}
-            Load More{" "}
+            Load More
           </button>
         )}
       </CourseList>

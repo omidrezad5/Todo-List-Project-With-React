@@ -1,4 +1,10 @@
-export default function EditIcon({ onClick: onClickHandler }) {
+import type { MouseEventHandler } from "react";
+
+interface EditIconProps {
+  onClick?: MouseEventHandler<SVGSVGElement>;
+}
+
+export default function EditIcon({ onClick: onClickHandler }: EditIconProps) {
   return (
     <svg
       onClick={onClickHandler}
